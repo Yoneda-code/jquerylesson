@@ -63,9 +63,15 @@
       // ※必ずレビュー前に上記挙動が問題ないか確認すること
     $(function(){
       function openmenu(){
-        $(this).parent().children('.menu__list__childList').stop(true,true).slideDown();
+        $(this).parent()
+        .children('.menu__list__childList')
+        .stop(true,true)
+        .slideDown();
       }function closemenu(){
-        $(this).parent().children('.menu__list__childList').stop(true,true).slideUp();
+        $(this).parent()
+        .children('.menu__list__childList')
+        .stop(true,true)
+        .slideUp();
       }
       $('.menu__list__title').hover(openmenu,closemenu);
     });

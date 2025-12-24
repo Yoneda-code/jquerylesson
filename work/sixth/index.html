@@ -16,9 +16,92 @@
   <script src="../../common/js/jquery.js"></script>
   <script>
     // 回答はここに書いてね
-    $(function(){
 
+  $(function(){
+    
+    // 「ポケモンを探す」ボタンを押したらポケモンの情報を取得する（「モンスターの取得」URLの末尾が1なので、このままだとフシギダネ）
+    // フシギダネではなく、ランダムでカントー地方のポケモン(1~151)を表示できるようにする
+
+    // 「ポケモンを探す」後の画面表示
+    let encountHtml =
+    `
+      <p class="name"></p>
+      <div>
+        <img class="img" src="" alt="">
+      </div>
+      <div>
+        <button class="btn" id="catch">捕まえる</button>
+        <button class="btn" data-js="reset">逃げる</button>
+      </div>
+    `
+    $(document).on('click','#pokemon_search', function (){
+      const pokemonID = Math .floor (Math .random()* 150) + 1;
+      
+      $.ajax ({
+        url: `https://pokeapi.co/api/v2/pokemon/${pokemonID}`,
+        method: 'GET',
+      }).done(function(res){
+        // モンスター詳細APIを叩くためのURL取得。日本語版取得
+        console.log(res.species.url);
+        // 画像URL取得
+        console.log(res.sprites.front_default);
+
+        // ポケモンの名前日本語版取得
+          $.ajax({
+            url:res.species.url,
+            maethod: 'GET',
+            success: function(nameData){
+              const pokemonName = nameData.names.find(name => name.language.name === 'ja').name
+              $('.name').text(pokemonName);
+            }
+          })
+        // 成功したらencountHtmlをwrapperに表示
+        $('#wrapper').html(encountHtml);
+        // 画像表示
+        $('.img').attr('src', res.sprites.front_default);
+      });
+      });
+      
+    // 「捕まえる」成功時の画面表示
+    let doneHtml =
+    `
+      <p class="name">ゲットしました</p>
+      <div>
+        <img class="img" src="" alt="">
+      </div>
+      <button class="btn" data-js="reset">戻る</button>
+    `
+      // 「捕まえる」失敗時の画面表示
+    let failHtml =
+    `
+      <p class="text">逃げられてしまった...</p>
+      <button class="btn mt" data-js="reset">戻る</button>
+    `
+    
+    // 「捕まえる」ボタンを押したら50%の確率で成功失敗を分岐させる
+    $(document).on('click','#catch', function(){
+      if (Math .random() <0.5){
+
+        $('#wrapper').html(doneHtml);
+        
+        $.ajax({
+          url: `https://pokeapi.co/api/v2/item/4`,
+          method: 'GET',
+        }).done(function(res){
+          $('.img').attr('src', res.sprites.default);
+        })
+      }else{
+        $('#wrapper').html(failHtml);
+      };
     });
+
+      let startpage = `<button type="button" class="btn search-btn" id="pokemon_search">ポケモンを探す</button>`
+    $(document).on('click','[data-js="reset"]', function(){
+      $('#wrapper').html(startpage);
+    });
+
+  });
+
   </script>
 </body>
 </html>

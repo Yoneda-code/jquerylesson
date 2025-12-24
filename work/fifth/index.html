@@ -104,11 +104,9 @@
           const selectValue = $('.select').val();
           $('.list li').each(function(index, element){
             const category = $(element).data('category-type');
-            if (selectValue === 'all'){
+            if (selectValue === 'all'|| selectValue === category){
               $(element).show();
-            }else if (selectValue === category){
-              $(element).show();
-            }else{
+            }else {
               $(element).hide();
             }
           });
