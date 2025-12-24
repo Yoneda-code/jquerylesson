@@ -61,6 +61,22 @@
       // ・連続で何回もホバーした時、手を止めているのにリストがスライドし続けないか
       // ・出てきたリストの上にホバーできるか
       // ※必ずレビュー前に上記挙動が問題ないか確認すること
+    $(function(){
+      function openmenu(){
+        $(this).parent()
+        .children('.menu__list__childList')
+        .stop(true,true)
+        .slideDown();
+      }function closemenu(){
+        $(this).parent()
+        .children('.menu__list__childList')
+        .stop(true,true)
+        .slideUp();
+      }
+      $('.menu__list__title').hover(openmenu,closemenu);
+    });
+// $('.test-1').on('click', test); // 定義したtestという関数の実行
+// $('.test-2').on('click', test); // 定義したtestという関数の実行
     </script>
   </body>
 </html>
